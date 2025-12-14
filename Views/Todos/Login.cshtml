@@ -1,0 +1,56 @@
+﻿@model TodoWithSRPAndDIP.ViewModels.LoginVM
+
+@{
+    ViewData["Title"] = "Login";
+   
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">🔐 Connexion</h2>
+
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label"></label>
+                        <input asp-for="Username" class="form-control" placeholder="Entrez votre nom d'utilisateur" autofocus />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" placeholder="Entrez votre mot de passe" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Se connecter</button>
+                    </div>
+                </form>
+
+                <div class="mt-4 p-3 bg-light rounded">
+                    <p class="mb-2 fw-bold text-center">Comptes de test :</p>
+                    <div class="row">
+                        <div class="col-6">
+                            <small class="d-block"><strong>👨‍💼 Admin</strong></small>
+                            <small class="d-block text-muted">admin / admin</small>
+                        </div>
+                        <div class="col-6">
+                            <small class="d-block"><strong>👤 User</strong></small>
+                            <small class="d-block text-muted">user / user</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

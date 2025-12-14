@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TodoWithSRPAndDIP</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TodoWithSRPAndDIP.styles.css" asp-append-version="true" />
+
+    @* ⭐ Styles pour le thème dynamique ⭐ *@
+    @if (ViewBag.Theme == "dark")
+    {
+        <style>
+            body {
+                background-color: #1a1a1a;
+                color: #e0e0e0;
+            }
+            .navbar {
+                background-color: #2d2d2d !important;
+            }
+            .navbar-light .navbar-nav .nav-link {
+                color: #e0e0e0 !important;
+            }
+            .navbar-brand {
+                color: #e0e0e0 !important;
+            }
+            .card {
+                background-color: #2d2d2d;
+                color: #e0e0e0;
+            }
+            .footer {
+                background-color: #2d2d2d;
+                color: #e0e0e0;
+                border-top-color: #444 !important;
+            }
+            .bg-light {
+                background-color: #333 !important;
+            }
+            .text-dark {
+                color: #e0e0e0 !important;
+            }
+            .text-muted {
+                color: #aaa !important;
+            }
+        </style>
+    }
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TodoWithSRPAndDIP</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        @* ⭐ Lien vers Todos ⭐ *@
+                        @if (Context.Session.GetString("Login") != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Todos" asp-action="Index">Mes Todos</a>
+                            </li>
+                        }
+                    </ul>
+
+                    @* ⭐ Menu utilisateur et thème ⭐ *@
+                    <ul class="navbar-nav">
+                        @if (Context.Session.GetString("Login") != null)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" id="themeDropdown" role="button" data-bs-toggle="dropdown">
+                                    🎨 Thème
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="themeDropdown">
+                                    <li><a class="dropdown-item" asp-controller="Todos" asp-action="ChangeTheme" asp-route-theme="light">☀️ Clair</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Todos" asp-action="ChangeTheme" asp-route-theme="dark">🌙 Sombre</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <span class="nav-link text-dark">👤 @Context.Session.GetString("Login")</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Todos" asp-action="Logout">🚪 Déconnexion</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Todos" asp-action="Login">🔐 Connexion</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - TodoWithSRPAndDIP - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            @if (ViewBag.Theme != null)
+            {
+                <span class="ms-3">| Thème actuel: <strong>@ViewBag.Theme</strong></span>
+            }
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
